@@ -5,6 +5,9 @@ public class Basket {
     private int totalPrice = 0;
     private int limit;
 
+    private double totalWeight = 0;
+
+
     public Basket() {
         increaseCount(1);
         items = "Список товаров:";
@@ -31,10 +34,12 @@ public class Basket {
     }
 
     public void add(String name, int price) {
-        add(name, price, 1);
+        add(name, price,count);
     }
-
     public void add(String name, int price, int count) {
+        add(name, price, count, 0);
+    }
+    public void add(String name, int price, int count, double weight) {
         boolean error = false;
         if (contains(name)) {
             error = true;
@@ -48,10 +53,11 @@ public class Basket {
             System.out.println("Error occured :(");
             return;
         }
-
         items = items + "\n" + name + " - " +
-            count + " шт. - " + price;
+            count + " шт. - " + price + " руб. " + ((weight > 0) ? weight + " Kg. " : "");
         totalPrice = totalPrice + count * price;
+        totalWeight = totalWeight + count * weight;
+
     }
 
     public void clear() {
@@ -74,5 +80,7 @@ public class Basket {
         } else {
             System.out.println(items);
         }
+        System.out.println("Общий вес в корзине: " + totalWeight + " Kg ");
+        System.out.println();
     }
 }
