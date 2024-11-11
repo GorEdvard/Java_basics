@@ -4,11 +4,15 @@ public class Basket {
     private String items = "";
     private int totalPrice = 0;
     private int limit;
-
     private double totalWeight = 0;
+
+    private static double totalCost = 0;
+    private static int totalQuantity = 0;
+    private static int totalBasket = 0;
 
 
     public Basket() {
+        totalBasket = totalBasket + 1;
         increaseCount(1);
         items = "Список товаров:";
         this.limit = 1000000;
@@ -24,15 +28,26 @@ public class Basket {
         this.items = this.items + items;
         this.totalPrice = totalPrice;
     }
+    public static double getAveragePrice() {
+        if (totalQuantity == 0 ) return 0;
+        return totalCost / totalQuantity;
+    }
+    public static double getAverageBasketCost() {
+        if (totalBasket == 0) return 0;
+        return totalCost / totalBasket;
+    }
 
-    public static int getCount() {
-        return count;
+    public static double getTotalCost() {
+        return totalCost;
+    }
+
+    public static int getTotalQuantity() {
+        return totalQuantity;
     }
 
     public static void increaseCount(int count) {
         Basket.count = Basket.count + count;
     }
-
     public void add(String name, int price) {
         add(name, price,count);
     }
@@ -54,10 +69,11 @@ public class Basket {
             return;
         }
         items = items + "\n" + name + " - " +
-            count + " шт. - " + price + " руб. " + ((weight > 0) ? weight + " Kg. " : "");
+            count + " шт. - " + price + " Руб. " + ((weight > 0) ? weight + " Kg. " : "");
         totalPrice = totalPrice + count * price;
         totalWeight = totalWeight + count * weight;
-
+        totalCost = totalCost + count * price;
+        totalQuantity = totalQuantity + count;
     }
 
     public void clear() {
@@ -80,7 +96,5 @@ public class Basket {
         } else {
             System.out.println(items);
         }
-        System.out.println("Общий вес в корзине: " + totalWeight + " Kg ");
-        System.out.println();
     }
 }
