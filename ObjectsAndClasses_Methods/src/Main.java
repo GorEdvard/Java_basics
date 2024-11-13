@@ -1,23 +1,15 @@
 public class Main {
     public static void main(String[] args) {
         Basket basket = new Basket(1000000);
-        basket.add("Хлеб", 55, 5);
-        basket.add("Вода", 28, 2);
+        basket.add("Хлеб", 100, 1);
+        basket.add("Вода", 100, 1);
         basket.print("Корзина 1: ");
         System.out.println();
         Basket basket1 = new Basket();
-        basket1.add("Сок", 15, 2);
-        basket1.add("Пудинг", 20,4);
-        System.out.println();
+        basket1.add("Сок", 100, 2);
         basket1.print("Корзина 2: ");
         System.out.println();
-        Basket basket2 = new Basket();
-        basket2.add("Чай", 18, 2);
-        basket2.add("Кофе", 24, 1);
-        basket2.add("Торт", 150, 1);
-        System.out.println();
-        basket2.print("Корзина 3: ");
-        System.out.println();
+
 
 
         System.out.println("Общая стоимость всех товаров во всех корзинах: " +
