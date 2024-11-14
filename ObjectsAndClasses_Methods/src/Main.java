@@ -6,7 +6,7 @@ public class Main {
         basket.print("Корзина 1: ");
         System.out.println();
         Basket basket1 = new Basket();
-        basket1.add("Сок", 100, 2);
+        basket1.add("Сок", 100);
         basket1.print("Корзина 2: ");
         System.out.println();
 

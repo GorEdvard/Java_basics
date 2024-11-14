@@ -54,13 +54,13 @@ public class Basket {
     public void add(String name, int price, int count) {
         add(name, price, count, 0);
     }
-    public void add(String name, int price, int count, double weight) {
+    public void add(String name, int price, int quantity, double weight) {
         boolean error = false;
         if (contains(name)) {
             error = true;
         }
 
-        if (totalPrice + count * price >= limit) {
+        if (totalPrice + quantity * price >= limit) {
             error = true;
         }
 
@@ -70,10 +70,10 @@ public class Basket {
         }
         items = items + "\n" + name + " - " +
             count + " шт. - " + price + " Руб. " + ((weight > 0) ? weight + " Kg. " : "");
-        totalPrice = totalPrice + count * price;
-        totalWeight = totalWeight + count * weight;
-        totalCost = totalCost + count * price;
-        totalQuantity = totalQuantity + count;
+        totalPrice = totalPrice + quantity * price;
+        totalWeight = totalWeight + quantity * weight;
+        totalCost = totalCost + quantity * price;
+        totalQuantity = totalQuantity + quantity;
     }
 
     public void clear() {
