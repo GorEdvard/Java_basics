@@ -1,6 +1,5 @@
 public class Basket {
 
-    private static int count = 0;
     private String items = "";
     private int totalPrice = 0;
     private int limit;
@@ -13,7 +12,6 @@ public class Basket {
 
     public Basket() {
         totalBasket = totalBasket + 1;
-        increaseCount(1);
         items = "Список товаров:";
         this.limit = 1000000;
     }
@@ -44,32 +42,25 @@ public class Basket {
     public static int getTotalQuantity() {
         return totalQuantity;
     }
-
-    public static void increaseCount(int count) {
-        Basket.count = Basket.count + count;
-    }
     public void add(String name, int price) {
-        add(name, price,count);
+        add(name, price,1, 0);
     }
-    public void add(String name, int price, int count) {
-        add(name, price, count, 0);
+    public void add(String name, int price, int quantity) {
+        add(name, price,quantity, 0);
     }
     public void add(String name, int price, int quantity, double weight) {
-        boolean error = false;
         if (contains(name)) {
-            error = true;
-        }
-
-        if (totalPrice + quantity * price >= limit) {
-            error = true;
-        }
-
-        if (error) {
-            System.out.println("Error occured :(");
+            System.out.println("Ошибка: Товар уже добавлен.");
             return;
         }
+
+        if (totalPrice + quantity * price > limit) {
+            System.out.println("Ошибка: Превышен лимит стоимости корзины.");
+            return;
+        }
+
         items = items + "\n" + name + " - " +
-            count + " шт. - " + price + " Руб. " + ((weight > 0) ? weight + " Kg. " : "");
+            quantity * price  + " Руб. " + ((weight > 0) ? weight + " Kg. " : "");
         totalPrice = totalPrice + quantity * price;
         totalWeight = totalWeight + quantity * weight;
         totalCost = totalCost + quantity * price;
@@ -79,6 +70,7 @@ public class Basket {
     public void clear() {
         items = "";
         totalPrice = 0;
+        totalWeight = 0;
     }
 
     public int getTotalPrice() {
@@ -95,6 +87,15 @@ public class Basket {
             System.out.println("Корзина пуста");
         } else {
             System.out.println(items);
+            System.out.println("Общая стоимость текущей корзины: " + totalPrice + " Руб.");
+            System.out.println();
         }
+    }
+    public static void printSummary() {
+        System.out.println("Общая стоимость всех корзин: " + totalCost + " Руб.");
+        System.out.println("Общее количество всех товаров: " + totalQuantity + " шт.");
+        System.out.println("Общее количество корзин: " + totalBasket);
+        System.out.println("Средняя стоимость одного товара: " + getAveragePrice() + " Руб.");
+        System.out.println("Средняя стоимость одной корзины: " + getAverageBasketCost() + " Руб.");
     }
 }
