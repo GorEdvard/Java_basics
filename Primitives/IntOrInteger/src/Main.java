@@ -8,19 +8,14 @@ public class Main {
         //  С помощью цикла и преобразования чисел в символы найдите все коды
         //  букв русского алфавита — заглавных и строчных, в том числе буквы Ё.
 
-        System.out.println("Заглавные буквы русского алфавита: ");
-        for (int i = 'А'; i <= 'Я'; i++) {
-            char c = (char) i;
-            System.out.println(i + " -  " + c);
-        }
-        System.out.println((int) +'Ё' + " - " + " Ё ");
+        System.out.println("Заглавные и строчные буквы русского алфавита:  ");
         System.out.println();
+        for (int i = 0 ; i <= Character.MAX_VALUE; i++) {
+            char c = (char) i;
 
-        System.out.println("Строчные буквы русского алфавита: ");
-        for (int x = 'а'; x <= 'я'; x++) {
-            char y = (char) x;
-            System.out.println(x + " - " + y);
+            if ((c >= 'А' && c <= 'Я') || c == 'Ё' || (c >= 'а' && c <= 'я') || c == 'ё') {
+                System.out.println(c + " - " + i);
+            }
         }
-        System.out.println((int) + 'ё' + " - " + "ё");
     }
 }
