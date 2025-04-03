@@ -15,4 +15,7 @@ public class SmsNotification implements Notification {
   public String formattedMessage() {
     return message;
   }
+
+  public List<String> getPhoneNumbers() { return phoneNumbers; }
+
 }

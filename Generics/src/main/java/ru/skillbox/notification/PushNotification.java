@@ -15,4 +15,7 @@ public class PushNotification implements Notification {
   public String formattedMessage() {
     return "\uD83D\uDC4B " + message;
   }
+  public String getTitle() { return title; }
+  public String getAccount() { return account; }
+
 }

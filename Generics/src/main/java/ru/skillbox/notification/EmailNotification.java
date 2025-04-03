@@ -17,4 +17,8 @@ public class EmailNotification implements Notification {
   public String formattedMessage() {
     return "<p>" + message + "</p>";
   }
+
+  public String getSubject() { return subject; }
+  public List<String> getRecipients() { return recipients; }
+
 }
