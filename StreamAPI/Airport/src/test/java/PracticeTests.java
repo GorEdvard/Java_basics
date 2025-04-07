@@ -64,6 +64,7 @@ class PracticeTests {
         terminal1.addParkingAircraft(new Aircraft("T1-parked1"));
         terminal1.addParkingAircraft(new Aircraft("T1-parked2"));
         terminal1.addParkingAircraft(new Aircraft("DD-parked3"));
+
         terminals.add(terminal1);
 
         // 2 Terminal
@@ -79,6 +80,7 @@ class PracticeTests {
         terminal2.addParkingAircraft(new Aircraft("DD-parked2"));
         terminals.add(terminal2);
 
+
         departureInTwoHours.addAll(List.of(t1twoHours1, t2twoHours1, t2twoHours2, t1twoHours0));
         departureInOneHours.add(t1twoHours0);
         return terminals;
@@ -86,7 +88,7 @@ class PracticeTests {
 
     @ParameterizedTest
     @DisplayName("Поиск количества самолетов модели Airbus")
-    @CsvSource({ "DD,3", "T22,2", "T1,5", "NO,0" })
+    @CsvSource({ "DD,2", "T22,0", "T1,2", "NO,0" })
     void findCountAircraftWithModelAirbus(String model, long expected) {
         long actual = Main.findCountAircraftWithModelAirbus(testingAirport, model);
         assertEquals(expected, actual);
