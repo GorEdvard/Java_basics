@@ -3,6 +3,24 @@ public class Customer {
     private final String phone;
     private final String email;
 
+    public class InvalidDataFormatException extends RuntimeException {
+        public InvalidDataFormatException(String message) {
+            super(message);
+        }
+    }
+
+    public class InvalidPhoneFormatException extends RuntimeException {
+        public InvalidPhoneFormatException(String message) {
+            super(message);
+        }
+    }
+
+    public class InvalidEmailFormatException extends RuntimeException {
+        public InvalidEmailFormatException(String message) {
+            super(message);
+        }
+    }
+
     public String getName() {
         return name;
     }
