@@ -1,28 +1,32 @@
-package example.entity;
+package model;
 
 import jakarta.persistence.*;
 import java.util.Date;
+import java.io.Serializable;
+import java.util.Objects;
+
 
 @Entity
-@Table(name = "purchaselist")
-@IdClass(PurchaseListKey.class)
+@Table(name = "PurchaseList")
 public class PurchaseList {
-
   @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  private int id;
+
   @Column(name = "student_name")
   private String studentName;
 
-  @Id
   @Column(name = "course_name")
   private String courseName;
 
-  @Id
+  private int price;
+
   @Column(name = "subscription_date")
-  @Temporal(TemporalType.TIMESTAMP)
   private Date subscriptionDate;
 
-  @Column(name = "price")
-  private int price;
+
+  public int getId() { return id; }
+  public void setId(int id) { this.id = id; }
 
   public String getStudentName() { return studentName; }
   public void setStudentName(String studentName) { this.studentName = studentName; }
@@ -30,9 +34,9 @@ public class PurchaseList {
   public String getCourseName() { return courseName; }
   public void setCourseName(String courseName) { this.courseName = courseName; }
 
-  public Date getSubscriptionDate() { return subscriptionDate; }
-  public void setSubscriptionDate(Date subscriptionDate) { this.subscriptionDate = subscriptionDate; }
-
   public int getPrice() { return price; }
   public void setPrice(int price) { this.price = price; }
+
+  public Date getSubscriptionDate() { return subscriptionDate; }
+  public void setSubscriptionDate(Date subscriptionDate) { this.subscriptionDate = subscriptionDate; }
 }
